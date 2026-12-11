@@ -1,6 +1,7 @@
 package com.rafaelqueiroz.socialnetwork.services;
 
 import com.rafaelqueiroz.socialnetwork.domain.User;
+import com.rafaelqueiroz.socialnetwork.dto.UserDTO;
 import com.rafaelqueiroz.socialnetwork.repositories.UserRepository;
 import com.rafaelqueiroz.socialnetwork.services.exception.ObjectNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +23,14 @@ public class UserService {
     public User findById(String id) {
         Optional<User> user = repository.findById(id);
         return user.orElseThrow(() -> new ObjectNotFoundException("Objeto com id " + id +" não encontrado!"));
+    }
+
+    public User insert(User user) {
+        return repository.insert(user);
+    }
+
+    public User fromDTO(UserDTO dto) {
+        return new User(dto.getId(), dto.getName(), dto.getEmail());
     }
 
 }
