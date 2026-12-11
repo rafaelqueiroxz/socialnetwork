@@ -39,5 +39,11 @@ public class Instantiation implements CommandLineRunner {
 
         postRepository.saveAll(Arrays.asList(post1, post2));
 
+        beatriz.getPosts().add(post1);
+        luiz.getPosts().add(post2);
+
+        repository.save(beatriz);
+        repository.save(luiz);
+
     }
 }
